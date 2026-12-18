@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "@fontsource/baloo-2/600.css";
+@import "@fontsource/baloo-2/800.css";
+@import "@fontsource/noto-sans/400.css";
+@import "@fontsource/noto-sans/700.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+@import "@fontsource/noto-sans-bengali/400.css";
+@import "@fontsource/noto-sans-bengali/700.css";
+
+/*
+  SETU design tokens. These are the ONLY colours allowed in the app.
+  When the Figma values arrive, change the hex codes here — nothing else.
+  Usage: bg-primary, text-danger-dark, border-line, bg-level-3, bg-info-soft …
+*/
+@theme {
+  --color-primary: #1a9e6e;
+  --color-primary-dark: #127552;
+  --color-primary-soft: #dcf4e9;
+
+  --color-info: #2b7de9;
+  --color-info-dark: #1c5cb3;
+  --color-info-soft: #e2eeff;
+
+  --color-streak: #f28c28;
+  --color-streak-dark: #c46a12;
+  --color-streak-soft: #fff0e0;
+
+  --color-danger: #e5484d;
+  --color-danger-dark: #b3262b;
+  --color-danger-soft: #fde6e7;
+
+  --color-xp: #f5b800;
+  --color-xp-dark: #c48f00;
+  --color-xp-soft: #fff6d6;
+
+  --color-ink: #1f2933;
+  --color-muted: #6b7785;
+  --color-line: #e3e8ee;
+  --color-locked: #c9d1d9;
+  --color-locked-dark: #a3aeb9;
+
+  /* Level colours: purple (mother tongue) → green (original English) */
+  --color-level-1: #8e5cf7;
+  --color-level-2: #b46ee0;
+  --color-level-3: #2b7de9;
+  --color-level-4: #1fa3c4;
+  --color-level-5: #1a9e6e;
+  --color-level-6: #127552;
+
+  --font-display: "Baloo 2", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-body: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif;
+
+  --radius-chunky: 14px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--color-ink);
+    background: #ffffff;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-info);
+    outline-offset: 2px;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+@utility no-callout {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
