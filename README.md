@@ -1,6 +1,6 @@
 # SETU — मातृभाषा से English textbook तक
 
-Mobile-first PWA for GHCI 27 (PS2 Accessible Learning). Hindi/Marathi-medium Class 11 students read every textbook sentence at their own level (L1 mother tongue → L6 original English).
+Mobile-first PWA . Hindi/Marathi-medium Class 11 students read every textbook sentence at their own level (L1 mother tongue → L6 original English).
 
 **Stack:** React + TypeScript + Vite, Tailwind v4, Framer Motion, canvas-confetti, lottie-react, React Router, Zustand, TanStack Query, vite-plugin-pwa, Dexie.
 
