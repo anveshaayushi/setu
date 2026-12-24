@@ -1,10 +1,10 @@
 /**
  * Sound + vibration feedback. Fire these on the pointer event itself so feedback is < 100 ms.
- * @example feedback.correct()   feedback.wrong()   feedback.tap()
+ * @example feedback.correct()   feedback.wrong()   feedback.tap()   feedback.complete()
  */
 import { useAppStore } from '../store/useAppStore'
 
-export type SoundName = 'correct' | 'wrong' | 'xp' | 'tap'
+export type SoundName = 'correct' | 'wrong' | 'xp' | 'tap' | 'complete'
 
 const cache = new Map<SoundName, HTMLAudioElement>()
 
@@ -20,7 +20,7 @@ function getAudio(name: SoundName): HTMLAudioElement {
 
 /** Preload all sounds (call once after first user tap). */
 export function preloadSounds() {
-  ;(['correct', 'wrong', 'xp', 'tap'] as SoundName[]).forEach(getAudio)
+  ;(['correct', 'wrong', 'xp', 'tap', 'complete'] as SoundName[]).forEach(getAudio)
 }
 
 export function playSound(name: SoundName) {
@@ -55,5 +55,10 @@ export const feedback = {
     vibrate([60, 40, 60])
   },
   xp: () => playSound('xp'),
+  /** Fanfare — lesson complete, placement finished. */
+  complete: () => {
+    playSound('complete')
+    vibrate([40, 60, 40, 60, 120])
+  },
   blocked: () => vibrate([20, 30, 20]),
 }

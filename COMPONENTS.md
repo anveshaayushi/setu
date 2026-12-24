@@ -142,6 +142,27 @@ Our own character "Setu" (bridge-shaped). SVG, offline.
 <StatPill tone="xp" icon={<StarIcon className="size-7 text-xp" />} value={xp} label="XP" />
 ```
 
+## Lottie
+Plays a Lottie JSON from `/public/lottie` (lazy, light build, cached offline).
+
+| Prop | Type | Default |
+|---|---|---|
+| src | string | — |
+| width, height | px | — |
+| loop | boolean | true |
+| fallback | ReactNode | empty box |
+
+Files: `/lottie/loading.json` (3 bouncing dots), `/lottie/success.json` (green tick).
+```tsx
+<Lottie src="/lottie/success.json" width={96} height={96} loop={false} />
+```
+
+## LoadingDots
+Lottie bouncing dots + optional label. Use for any wait longer than ~300 ms.
+```tsx
+{placement.isPending && <LoadingDots label="Saving…" />}
+```
+
 ## confetti helpers — `src/lib/confetti.ts`
 | Function | Use |
 |---|---|
@@ -176,7 +197,7 @@ const pct = useCountUp(progress?.independence_pct ?? 0, { duration: 1200 })
 ```
 
 ## Icons
-`CloseIcon BackIcon CheckIcon LockIcon FlameIcon StarIcon SpeakerIcon BulbIcon BookIcon` — size with `className="size-6"`, colour with `text-*`.
+`CloseIcon BackIcon CheckIcon LockIcon FlameIcon StarIcon SpeakerIcon BulbIcon BookIcon PenIcon CameraIcon` — size with `className="size-6"`, colour with `text-*`.
 
 ---
 
@@ -214,7 +235,7 @@ The reader navigates here with `state: LessonCompleteState` (`src/routes.ts`):
 ```tsx
 import { useCreateStudent, usePlacement, useProgress, useChapter } from '../../api/queries'
 import { useAppStore } from '../../store/useAppStore'
-import { feedback } from '../../lib/feedback'          // feedback.correct() / wrong() / tap()
+import { feedback } from '../../lib/feedback'          // feedback.correct() / wrong() / tap() / complete() (fanfare)
 import { celebrateBig } from '../../lib/confetti'
 import { useCountUp } from '../../hooks/useCountUp'
 import { ROUTES } from '../../routes'

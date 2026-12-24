@@ -25,7 +25,7 @@ export interface MascotProps {
   className?: string
 }
 
-const MascotLottie = lazy(() => import('./MascotLottie'))
+const LottiePlayer = lazy(() => import('./LottiePlayer'))
 
 const BODY = '#1fa3c4'
 const BODY_DARK = '#137a94'
@@ -170,7 +170,7 @@ export function Mascot({ pose = 'idle', size = 120, animate = true, lottieSrc, c
   if (!lottieSrc) return svg
   return (
     <Suspense fallback={svg}>
-      <MascotLottie src={lottieSrc} size={size} fallback={svg} className={className} />
+      <LottiePlayer src={lottieSrc} width={size} height={size} loop fallback={svg} className={className} />
     </Suspense>
   )
 }

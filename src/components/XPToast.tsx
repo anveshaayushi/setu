@@ -39,7 +39,7 @@ export function XPToast({ show, amount, onDone, duration = 1400 }: XPToastProps)
           exit={{ opacity: 0, y: -30, scale: 0.8 }}
           transition={{ type: 'spring', stiffness: 400, damping: 18 }}
         >
-          <span className="flex items-center gap-1.5 rounded-full border-2 border-xp-dark bg-xp px-4 py-2 font-display text-xl font-extrabold text-white shadow-[0_4px_0_var(--color-xp-dark)]">
+          <span className="flex items-center gap-1.5 rounded-full border-2 border-xp-dark bg-xp px-4 py-2 font-display text-xl font-extrabold text-ink shadow-[0_4px_0_var(--color-xp-dark)]">
             <StarIcon className="size-6" />+{amount} XP
           </span>
         </motion.div>

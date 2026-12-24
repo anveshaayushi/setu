@@ -53,3 +53,13 @@ export const BookIcon = (p: P) => (
     <path d="M4 4.5A2.5 2.5 0 016.5 2H20v16H6.5a1 1 0 000 2H20v2H6.5A2.5 2.5 0 014 19.5v-15z" />
   </svg>
 )
+export const PenIcon = (p: P) => (
+  <svg {...base(p)} fill="currentColor">
+    <path d="M16.9 3.1a2.5 2.5 0 013.5 3.5L8.6 18.4 3 20l1.6-5.6L16.9 3.1z" />
+  </svg>
+)
+export const CameraIcon = (p: P) => (
+  <svg {...base(p)} fill="currentColor">
+    <path d="M9 4l-1.5 2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-2.5L15 4H9zm3 4.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5z" />
+  </svg>
+)

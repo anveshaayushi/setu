@@ -17,6 +17,7 @@ export const ROUTES = {
   // Member 1
   write: '/write',
   scan: '/scan',
+  scanResult: '/scan/result',
   teacher: '/teacher',
 } as const
 

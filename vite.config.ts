@@ -9,7 +9,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/*.png', 'sounds/*.wav'],
+      includeAssets: ['favicon.svg', 'mascot.svg', 'icons/*.png', 'sounds/*.wav', 'lottie/*.json'],
       manifest: {
         name: 'SETU — your bridge to the English textbook',
         short_name: 'SETU',
@@ -17,12 +17,12 @@ export default defineConfig({
         start_url: '/',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#ffffff',
-        theme_color: '#1a9e6e',
+        background_color: '#dcf4e9',
+        theme_color: '#14855b',
         icons: [
           { src: '/icons/192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
