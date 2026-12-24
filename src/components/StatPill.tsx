@@ -6,7 +6,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '../lib/cn'
 
-const TONES = { streak: 'text-streak', xp: 'text-xp-dark', info: 'text-info' }
+const TONES = { streak: 'text-streak-dark', xp: 'text-xp-dark', info: 'text-info' }
 
 export function StatPill({ icon, value, tone, label }: { icon: ReactNode; value: ReactNode; tone: keyof typeof TONES; label: string }) {
   return (

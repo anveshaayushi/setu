@@ -11,8 +11,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import type { Level, Paragraph, Question } from '../../api/types'
 import { useChapter, useExplain, useLevels, useSubmitAnswers } from '../../api/queries'
-import { BottomSheet, Button, Mascot, Screen, XPToast } from '../../components'
+import { BottomSheet, Button, Lottie, Mascot, Screen, XPToast } from '../../components'
 import { XP_PER_CORRECT, XP_PER_LESSON } from '../../config'
+import { cacheLessonAudio } from '../../db/audioCache'
 import { stopSpeaking } from '../../lib/audio'
 import { feedback } from '../../lib/feedback'
 import { localized, t } from '../../lib/i18n'
@@ -73,6 +74,11 @@ export function ReaderScreen() {
   useEffect(() => {
     shownAt.current = Date.now()
   }, [stepIndex])
+
+  // Download this lesson's audio so "hold to listen" works offline.
+  useEffect(() => {
+    if (lesson) void cacheLessonAudio(lesson)
+  }, [lesson])
 
   const levelOf = (sentenceId: string): Level =>
     overrides[sentenceId] ?? levelsRes?.levels[sentenceId] ?? DEFAULT_LEVEL
@@ -235,6 +241,7 @@ export function ReaderScreen() {
         <BottomSheet
           open={result !== null}
           tone={result === 'correct' ? 'correct' : 'wrong'}
+          icon={result === 'correct' ? <Lottie src="/lottie/success.json" width={44} height={44} loop={false} /> : undefined}
           title={result === 'correct' ? t('correctTitle', lang) : t('wrongTitle', lang)}
           actionLabel={isLastStep ? t('finish', lang) : t('continue', lang)}
           onAction={advance}

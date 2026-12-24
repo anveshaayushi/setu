@@ -11,31 +11,32 @@
 /*
   SETU design tokens. These are the ONLY colours allowed in the app.
   When the Figma values arrive, change the hex codes here — nothing else.
+  All text colours pass WCAG AA (≥ 4.5:1) on white; keep that when swapping in Figma values.
   Usage: bg-primary, text-danger-dark, border-line, bg-level-3, bg-info-soft …
 */
 @theme {
-  --color-primary: #1a9e6e;
-  --color-primary-dark: #127552;
+  --color-primary: #14855b;
+  --color-primary-dark: #0e6243;
   --color-primary-soft: #dcf4e9;
 
-  --color-info: #2b7de9;
-  --color-info-dark: #1c5cb3;
+  --color-info: #1f6bd1;
+  --color-info-dark: #164f9c;
   --color-info-soft: #e2eeff;
 
   --color-streak: #f28c28;
-  --color-streak-dark: #c46a12;
+  --color-streak-dark: #b05a0a;
   --color-streak-soft: #fff0e0;
 
-  --color-danger: #e5484d;
-  --color-danger-dark: #b3262b;
+  --color-danger: #d7353b;
+  --color-danger-dark: #a3242a;
   --color-danger-soft: #fde6e7;
 
   --color-xp: #f5b800;
-  --color-xp-dark: #c48f00;
+  --color-xp-dark: #8f6800;
   --color-xp-soft: #fff6d6;
 
   --color-ink: #1f2933;
-  --color-muted: #6b7785;
+  --color-muted: #5f6b78;
   --color-line: #e3e8ee;
   --color-locked: #c9d1d9;
   --color-locked-dark: #a3aeb9;

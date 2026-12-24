@@ -28,7 +28,12 @@ npm run dev               # http://localhost:5173  (component demo: /dev)
 4. Offline / install / airplane-mode tests need HTTPS → use the **Vercel URL**, not the Wi‑Fi URL.
 
 ### Airplane-mode test (on the Vercel URL)
-Open app → open a lesson → reload once → turn on airplane mode → close and reopen the app → home and that lesson must still load.
+1. Open the app online, finish onboarding, open **each lesson once** (this downloads the lesson + its audio).
+2. Turn on airplane mode. Close the tab/app completely and reopen it.
+3. Home loads with the orange "You are offline" banner. Any opened lesson loads; tap-easier and hold-to-listen work.
+4. Answer questions → banner shows "N answers will sync".
+5. Turn airplane mode off → within a few seconds the count goes to 0 and levels refresh.
+Write, Scan and Explain need internet (buttons say so when offline).
 
 ## Folder ownership
 | Folder | Owner |
@@ -43,6 +48,18 @@ Shared component docs: **COMPONENTS.md**.
 - `main` always works (CI must be green). One feature per branch: `feat/question-cards`, `m4/placement`.
 - PR → review → squash merge. No API keys in code (`.env` only).
 - Feature freeze **26 Dec 2026**.
+
+## Features (Member 1)
+| Screen | Route | Notes |
+|---|---|---|
+| Home learning path | `/` | streak/XP → Progress, language chip → Profile, Write + Scan shortcuts |
+| Lesson loop | `/lesson/:id` | read → subject Q → English Q per paragraph; tap = easier, hold = listen, bulb = Explain |
+| Writing dial | `/write` | pick exam question, write in any language mix, dial = Hints / Rewrite / Score |
+| Scan | `/scan` → `/scan/result` | camera/gallery, drag-to-crop, shrinks photo to ≤1600 px before upload |
+| Teacher dashboard | `/teacher` | no login; auto-refresh 15 s; sorted by who needs help |
+| Component demo | `/dev` | every shared component + reset demo data |
+
+Exam questions for the Writing dial live in `src/api/fixtures/exam_questions.ts` (the API has no list endpoint yet).
 
 ## Mock data
 `src/api/fixtures/chapter_hi.json` — Laws of Motion, 5 lessons, 12 sentences × 6 levels, 2 questions per paragraph. The mock follows the real learner-model rules (`src/lib/learner.ts`). Reset demo data at `/dev`.

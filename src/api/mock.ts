@@ -136,7 +136,9 @@ export const mockApi: Api = {
     await wait(700, 1200)
     const changes: WriteChange[] = []
     let improved = answer.trim()
-    for (const g of BASE_CHAPTER.glossary) {
+    // Longest terms first, so संवेग is replaced before वेग (which it contains).
+    const terms = [...BASE_CHAPTER.glossary].sort((a, b) => b.hi.length - a.hi.length)
+    for (const g of terms) {
       if (g.hi && improved.includes(g.hi)) {
         improved = improved.split(g.hi).join(g.en)
         changes.push({ from: g.hi, to: g.en, reason: `Use the English term "${g.en}" in the exam.` })

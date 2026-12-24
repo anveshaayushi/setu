@@ -6,15 +6,19 @@ import { useChapter } from '../../api/queries'
 import {
   BookIcon,
   Button,
+  CameraIcon,
+  Card,
   CheckIcon,
   FlameIcon,
   LockIcon,
   Mascot,
+  PenIcon,
   Screen,
   StarIcon,
   StatPill,
 } from '../../components'
 import { useOnline } from '../../hooks/useOnline'
+import { usePendingSync } from '../../hooks/usePendingSync'
 import { cn } from '../../lib/cn'
 import { feedback } from '../../lib/feedback'
 import { LANGUAGES, localized, t } from '../../lib/i18n'
@@ -33,6 +37,7 @@ export function HomeScreen() {
   const streak = useAppStore((s) => s.streak)
   const completed = useAppStore((s) => s.completedLessons)
   const online = useOnline()
+  const pending = usePendingSync()
   const { data: chapter, isLoading, isError, refetch } = useChapter()
 
   const lessons = chapter?.lessons ?? []
@@ -43,13 +48,18 @@ export function HomeScreen() {
 
   const header = (
     <div className="flex w-full items-center justify-between">
-      <span className="rounded-xl border-2 border-line px-3 py-1 font-display text-base font-extrabold text-ink">
+      <button
+        type="button"
+        onClick={() => navigate(ROUTES.profile)}
+        aria-label="Profile and settings"
+        className="min-h-12 rounded-xl border-2 border-line px-3 font-display text-base font-extrabold text-ink active:translate-y-0.5"
+      >
         {LANGUAGES[lang].native}
-      </span>
-      <div className="flex items-center gap-4">
+      </button>
+      <button type="button" onClick={() => navigate(ROUTES.progress)} aria-label="My progress" className="flex items-center gap-4 rounded-xl px-1 active:bg-line/50">
         <StatPill tone="streak" icon={<FlameIcon className="size-7" />} value={streak} label="Day streak" />
         <StatPill tone="xp" icon={<StarIcon className="size-7 text-xp" />} value={xp} label="XP" />
-      </div>
+      </button>
     </div>
   )
 
@@ -92,6 +102,7 @@ export function HomeScreen() {
       {!online && (
         <p className="mb-3 rounded-xl bg-streak-soft px-3 py-2 text-center text-sm font-bold text-streak-dark">
           {t('offline', lang)} — downloaded lessons still work
+          {pending > 0 && ` · ${pending} answers will sync`}
         </p>
       )}
 
@@ -104,6 +115,19 @@ export function HomeScreen() {
           </h2>
         </div>
       </section>
+
+      <div className="mb-16 grid grid-cols-2 gap-3">
+        <Card onClick={() => navigate(ROUTES.write)} ariaLabel="Write an exam answer">
+          <span className="flex items-center gap-2 font-display text-lg font-extrabold text-info-dark">
+            <PenIcon className="size-6" /> {t('writeTitle', lang)}
+          </span>
+        </Card>
+        <Card onClick={() => navigate(ROUTES.scan)} ariaLabel="Scan a textbook page">
+          <span className="flex items-center gap-2 font-display text-lg font-extrabold text-info-dark">
+            <CameraIcon className="size-6" /> {t('scanTitle', lang)}
+          </span>
+        </Card>
+      </div>
 
       <ol className="flex flex-col items-center gap-7 pb-6">
         {lessons.map((lesson, i) => (
