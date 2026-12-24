@@ -9,7 +9,7 @@
  */
 import confetti from 'canvas-confetti'
 
-const COLORS = ['#1a9e6e', '#f5b800', '#2b7de9', '#f28c28', '#8e5cf7']
+const COLORS = ['#14855b', '#f5b800', '#1f6bd1', '#f28c28', '#8e5cf7']
 const base = { colors: COLORS, disableForReducedMotion: true, zIndex: 60 }
 
 /** Quick two-wave burst from the lower middle of the screen. */

@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { registerSW } from 'virtual:pwa-register'
 import App from './App'
-import { startAutoSync } from './db/sync'
+import { onSynced, startAutoSync } from './db/sync'
 import { preloadSounds } from './lib/feedback'
 import './styles/index.css'
 
@@ -18,6 +18,10 @@ const queryClient = new QueryClient({
 })
 
 registerSW({ immediate: true })
+onSynced(() => {
+  void queryClient.invalidateQueries({ queryKey: ['levels'] })
+  void queryClient.invalidateQueries({ queryKey: ['progress'] })
+})
 startAutoSync()
 window.addEventListener('pointerdown', preloadSounds, { once: true })
 

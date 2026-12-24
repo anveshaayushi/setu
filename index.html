@@ -3,14 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/icons/192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1a9e6e" />
+    <meta name="theme-color" content="#14855b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SETU" />
     <meta name="description" content="SETU — learn Class 11 science from your mother tongue to English." />
     <title>SETU</title>
+    <style>
+      /* Splash: shown instantly while JS loads, replaced when React mounts. */
+      #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #dcf4e9; font-family: system-ui, sans-serif; }
+      #splash img { width: 120px; height: 120px; animation: setu-bob 1.2s ease-in-out infinite; }
+      #splash b { font-size: 40px; font-weight: 800; color: #127552; letter-spacing: 2px; }
+      #splash i { display: flex; gap: 8px; }
+      #splash i span { width: 10px; height: 10px; border-radius: 50%; background: #14855b; animation: setu-dot 0.9s ease-in-out infinite; }
+      #splash i span:nth-child(2) { animation-delay: .15s; background: #2b7de9; }
+      #splash i span:nth-child(3) { animation-delay: .3s; background: #f5b800; }
+      @keyframes setu-bob { 50% { transform: translateY(-8px); } }
+      @keyframes setu-dot { 50% { transform: translateY(-8px); } }
+      @media (prefers-reduced-motion: reduce) { #splash img, #splash i span { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="splash" role="status" aria-label="SETU is loading">
+        <img src="/mascot.svg" alt="" width="120" height="120" />
+        <b>SETU</b>
+        <i><span></span><span></span><span></span></i>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
